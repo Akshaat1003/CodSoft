@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QuizMaker</title>
+  <!-- linking css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app quiz-app">
+    
+    <!-- top bar -->
+    <header class="topbar glass">
+      <div class="brand">
+        <h1>QuizMaker</h1>
+        <p class="tag">Create | Share | Take</p>
+      </div>
+      <div class="controls">
+        <!-- buttons -->
+        <button id="createBtn" class="btn">Create Quiz</button>
+        <button id="resetStorage" class="btn">Reset</button>
+      </div>
+    </header>
+
+    <!-- layout -->
+    <section class="content">
+      
+      <!-- sidebar with quiz list -->
+      <aside class="sidebar glass">
+        <h3>Your Quizzes</h3>
+        <ul id="quizList" class="quiz-list"></ul>
+      </aside>
+
+      <!-- main area -->
+      <section class="list-area">
+        <div id="mainArea" class="glass main-area">
+          <h2>Welcome</h2>
+          <p>Create a new quiz or select one from the left to take it.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- footer -->
+    <footer class="footer glass">
+      <small><center>Made for CODSOFT internship | QuizMaker <center></small>
+    </footer>
+  </main>
+
+  <!-- modal for creating quiz -->
+  <div id="createModal" class="modal">
+    <div class="modal-card glass">
+      <button class="close" id="closeCreate">&times;</button>
+      <h2>Create Quiz</h2>
+      <form id="createForm">
+        <input name="title" placeholder="Quiz title" required>
+        <div id="questionsContainer"></div>
+        <div style="display:flex; gap:.5rem; margin-top:.6rem;">
+          <button type="button" id="addQuestion" class="btn">Add Question</button>
+          <button type="submit" class="btn primary">Save Quiz</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- linking js -->
+  <script src="script.js"></script>
+</body>
+</html>

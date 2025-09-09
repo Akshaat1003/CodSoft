@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JobBoard</title>
+  <!-- main css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    
+    <!-- top nav -->
+    <header class="topbar glass">
+      <div class="brand">
+        <h1>JobBoard</h1>
+        <p class="tag">Find your next role • prototype</p>
+      </div>
+      <div class="controls">
+        <!-- search input -->
+        <input id="search" placeholder="Search jobs or company...">
+        <button id="newJobBtn" class="btn">Post Job</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <!-- sidebar filters -->
+      <aside class="sidebar glass">
+        <h3>Filters</h3>
+        <label>
+          <input type="checkbox" id="remoteFilter"> Remote
+        </label>
+        <label>
+          <select id="sortSelect">
+            <option value="new">Newest</option>
+            <option value="title">Title (A-Z)</option>
+          </select>
+        </label>
+      </aside>
+
+      <!-- jobs list -->
+      <section class="list-area">
+        <div id="jobsList" class="jobs glass"></div>
+      </section>
+    </section>
+
+    <footer class="footer glass">
+      <small>Made for CODSOFT internship | Job Board </small>
+    </footer>
+  </main>
+
+  <!-- job detail modal -->
+  <div id="jobModal" class="modal">
+    <div class="modal-card glass">
+      <button class="close" id="closeModal">&times;</button>
+      <div id="jobDetail"></div>
+      <div class="modal-actions">
+        <button id="applyBtn" class="btn primary">Apply (simulate)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- post job modal -->
+  <div id="postModal" class="modal">
+    <div class="modal-card glass">
+      <button class="close" id="closePost">&times;</button>
+      <h2>Post a Job</h2>
+      <form id="jobForm">
+        <input name="title" placeholder="Job title" required>
+        <input name="company" placeholder="Company" required>
+        <input name="location" placeholder="Location (City)">
+        <label><input type="checkbox" name="remote"> Remote</label>
+        <textarea name="desc" placeholder="Short description" required></textarea>
+        <input name="applyUrl" placeholder="Apply URL (optional)">
+        
+        <div style="display:flex; gap:.5rem;">
+          <button type="submit" class="btn primary">Post</button>
+          <button type="button" class="btn" id="cancelPost">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
